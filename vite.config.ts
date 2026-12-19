@@ -3,12 +3,16 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  base: '/vedantbarde91-rgb/portfolio/',
+
   plugins: [react(), tailwindcss()],
+
   build: {
     target: 'es2020',
     cssCodeSplit: true,
     sourcemap: false,
   },
+
   server: {
     port: 5173,
     proxy: {
