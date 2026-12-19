@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080711" />
+      <stop offset="50%" stop-color="#120B26" />
+      <stop offset="100%" stop-color="#080711" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="80%" cy="70%" r="40%">
+      <stop offset="0%" stop-color="#35E8ED" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#35E8ED" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#35E8ED" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow1)" />
+  <rect width="1200" height="630" fill="url(#glow2)" />
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#100B20" fill-opacity="0.6" stroke="#8B5CF6" stroke-opacity="0.25" stroke-width="1.5" />
+  <rect x="116" y="160" width="380" height="42" rx="21" fill="#4ADE80" fill-opacity="0.1" stroke="#4ADE80" stroke-opacity="0.35" />
+  <circle cx="144" cy="181" r="6" fill="#4ADE80" />
+  <text x="164" y="187" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#86EFAC" letter-spacing="1.2">OPEN TO PAID INTERNSHIPS</text>
+  <text x="116" y="295" font-family="system-ui, sans-serif" font-size="76" font-weight="700" fill="#F5F5FA" letter-spacing="-2">Vedant Barde</text>
+  <text x="116" y="362" font-family="system-ui, sans-serif" font-size="30" font-weight="500" fill="url(#accent)">Aspiring Full-Stack Developer • B.Tech CSE</text>
+  <text x="116" y="422" font-family="system-ui, sans-serif" font-size="22" fill="#A3A0B5">React.js • Node.js • Express.js • PostgreSQL • Amravati, India</text>
+  <text x="116" y="505" font-family="monospace" font-size="18" fill="#6F6B85">github.com/vedantbarde91-rgb</text>
+</svg>

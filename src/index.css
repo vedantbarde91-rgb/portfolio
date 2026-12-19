@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #080711;
+  --color-bg-secondary: #100b20;
+  --color-bg-surface: #140f28;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-cyan: #35e8ed;
+  --color-accent-green: #4ade80;
+  --color-text-primary: #f5f5fa;
+  --color-text-secondary: #a3a0b5;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080711;
+  --bg-secondary: #100b20;
+  --glass-bg: rgba(16, 11, 32, 0.58);
+  --glass-bg-hover: rgba(24, 17, 46, 0.72);
+  --glass-border: rgba(139, 92, 246, 0.18);
+  --glass-border-hover: rgba(53, 232, 237, 0.38);
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #35e8ed;
+  --accent-green: #4ade80;
+  --text-primary: #f5f5fa;
+  --text-secondary: #a3a0b5;
+}
+
+html {
+  background-color: var(--bg-primary);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(ellipse 80% 55% at 20% -5%, rgba(139, 92, 246, 0.17), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 15%, rgba(53, 232, 237, 0.09), transparent 60%),
+    linear-gradient(180deg, #080711 0%, #0c0819 38%, #100b20 72%, #080711 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080711;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.55), rgba(53, 232, 237, 0.45));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.85), rgba(53, 232, 237, 0.75));
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: linear-gradient(145deg, rgba(22, 16, 44, 0.62) 0%, rgba(12, 9, 24, 0.68) 100%);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 26px 60px -22px rgba(139, 92, 246, 0.28), 0 0 0 1px rgba(53, 232, 237, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.glass-nav {
+  background: rgba(8, 7, 17, 0.72);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Gradient text accents */
+.gradient-text {
+  background: linear-gradient(110deg, #f5f5fa 0%, #c4b5fd 35%, #8b5cf6 62%, #35e8ed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-subtle {
+  background: linear-gradient(100deg, #a78bfa 0%, #35e8ed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary glowing button */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(115deg, #8b5cf6 0%, #6d28d9 45%, #0891b2 100%);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  color: #f5f5fa;
+  font-weight: 600;
+  box-shadow: 0 12px 32px -10px rgba(139, 92, 246, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background-position 0.45s ease;
+}
+
+.btn-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -8px rgba(53, 232, 237, 0.45), 0 0 24px -6px rgba(139, 92, 246, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: rgba(16, 11, 32, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.34);
+  color: #f5f5fa;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(53, 232, 237, 0.55);
+  background: rgba(28, 20, 52, 0.85);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -14px rgba(53, 232, 237, 0.35);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: transparent;
+  border: 1px solid rgba(163, 160, 181, 0.22);
+  color: #e4e2f0;
+  font-weight: 500;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(139, 92, 246, 0.55);
+  background: rgba(139, 92, 246, 0.1);
+  color: #f5f5fa;
+  transform: translateY(-2px);
+}
+
+/* Ambient grid overlay */
+.bg-mesh-grid {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 30%, transparent 90%);
+}
+
+/* Rotating rim for hero profile frame */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 14s linear infinite;
+}
+
+/* Subtle section anchor offset for fixed header */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Focus visible ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #35e8ed;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-orbit-slow,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
