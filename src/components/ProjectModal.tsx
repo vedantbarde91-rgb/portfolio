@@ -10,27 +10,46 @@ import {
 import { useEffect } from 'react';
 import { portfolioConfig, type ProjectItem } from '../config/portfolio';
 import { GitHubIcon } from './BrandIcons';
+import { ProjectGallery } from './ProjectGallery';
 import { ProjectPreview } from './ProjectPreview';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  activeScreenshotIndex?: number;
+  onScreenshotChange?: (index: number) => void;
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({
+  project,
+  activeScreenshotIndex = 0,
+  onScreenshotChange,
+  onClose,
+}: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (project.screenshots && project.screenshots.length > 1 && onScreenshotChange) {
+        if (e.key === 'ArrowRight') {
+          onScreenshotChange((activeScreenshotIndex + 1) % project.screenshots.length);
+        } else if (e.key === 'ArrowLeft') {
+          onScreenshotChange(
+            (activeScreenshotIndex - 1 + project.screenshots.length) % project.screenshots.length
+          );
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, activeScreenshotIndex, onScreenshotChange, onClose]);
+
+  const hasGallery = Boolean(project?.screenshots && project.screenshots.length > 0);
 
   return (
     <AnimatePresence>
@@ -56,23 +75,40 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#8B5CF6]/35 bg-[#0E0A1E] shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)]"
+            className={`relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-3xl border border-[#8B5CF6]/35 bg-[#0E0A1E] shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] ${
+              hasGallery ? 'max-w-4xl' : 'max-w-3xl'
+            }`}
           >
-            {/* Header Preview Banner */}
-            <div className="relative h-56 shrink-0 overflow-hidden border-b border-white/10 sm:h-72">
-              <ProjectPreview project={project} />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close project details"
-                className="absolute right-4 top-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#080711]/85 text-[#F5F5FA] backdrop-blur-md transition-colors hover:border-[#35E8ED]/60 hover:text-[#35E8ED]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close project details"
+              className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#080711]/85 text-[#F5F5FA] backdrop-blur-md transition-colors hover:border-[#35E8ED]/60 hover:text-[#35E8ED]"
+            >
+              <X className="h-5 w-5" />
+            </button>
 
-            {/* Scrollable Body */}
-            <div className="overflow-y-auto p-5 sm:p-8">
+            {/* Scrollable Modal Body */}
+            <div className="overflow-y-auto">
+              {/* Header Gallery or Preview Banner */}
+              {hasGallery && project.screenshots ? (
+                <div className="border-b border-white/10">
+                  <ProjectGallery
+                    screenshots={project.screenshots}
+                    activeIndex={activeScreenshotIndex}
+                    onIndexChange={onScreenshotChange}
+                    mode="modal"
+                  />
+                </div>
+              ) : (
+                <div className="relative h-56 overflow-hidden border-b border-white/10 sm:h-72">
+                  <ProjectPreview project={project} />
+                </div>
+              )}
+
+              {/* Content Body */}
+              <div className="p-5 sm:p-8">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3 py-1 font-mono text-[11px] font-medium text-[#D8B4FE]">
                   {project.status}
@@ -94,19 +130,41 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.subtitle}
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#C4C1D6] sm:text-[0.98rem]">
-                {project.description}
-              </p>
+              {project.descriptionParagraphs && project.descriptionParagraphs.length > 0 ? (
+                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#C4C1D6] sm:text-[0.98rem]">
+                  {project.descriptionParagraphs.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-4 text-sm leading-relaxed text-[#C4C1D6] sm:text-[0.98rem]">
+                  {project.description}
+                </p>
+              )}
+
+              {/* My Role */}
+              {project.role ? (
+                <div className="mt-6 rounded-2xl border border-[#8B5CF6]/28 bg-[#8B5CF6]/[0.08] p-4 sm:p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A78BFA]">
+                    My Role
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#E4E2F0]">
+                    {project.role}
+                  </p>
+                </div>
+              ) : null}
 
               {/* Problem Being Solved */}
-              <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A78BFA]">
-                  Problem Being Solved
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#A3A0B5]">
-                  {project.problemSolved}
-                </p>
-              </div>
+              {project.problemSolved ? (
+                <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A78BFA]">
+                    Problem Being Solved
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A3A0B5]">
+                    {project.problemSolved}
+                  </p>
+                </div>
+              ) : null}
 
               {/* Confirmed / Implemented Highlights */}
               <div className="mt-6">
@@ -241,6 +299,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <span>View GitHub Profile</span>
                   </a>
                 )}
+              </div>
               </div>
             </div>
           </motion.div>

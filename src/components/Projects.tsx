@@ -3,6 +3,7 @@ import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 import { portfolioConfig, type ProjectItem } from '../config/portfolio';
 import { GitHubIcon } from './BrandIcons';
+import { ProjectGallery } from './ProjectGallery';
 import { ProjectModal } from './ProjectModal';
 import { ProjectPreview } from './ProjectPreview';
 import { Reveal } from './Reveal';
@@ -27,11 +28,17 @@ const toneDot: Record<ProjectItem['statusTone'], string> = {
 export function Projects() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [galleryIndices, setGalleryIndices] = useState<Record<string, number>>({});
 
   const visibleProjects =
     activeFilter === 'All'
       ? portfolioConfig.projects
       : portfolioConfig.projects.filter((project) => project.category === activeFilter);
+
+  const getActiveShot = (projectId: string) => galleryIndices[projectId] ?? 0;
+  const setActiveShot = (projectId: string, idx: number) => {
+    setGalleryIndices((prev) => ({ ...prev, [projectId]: idx }));
+  };
 
   return (
     <section id="projects" aria-labelledby="projects-heading" className="relative py-24 md:py-32">
@@ -76,7 +83,9 @@ export function Projects() {
         {/* Project Cards Grid */}
         <div className="grid gap-6 lg:grid-cols-2">
           {visibleProjects.map((project, index) => {
-            const isHeroSpan = activeFilter === 'All' && project.featured;
+            const hasGallery = Boolean(project.screenshots && project.screenshots.length > 0);
+            const isHeroSpan =
+              (activeFilter === 'All' && project.featured) || hasGallery;
 
             return (
               <Reveal
@@ -89,24 +98,40 @@ export function Projects() {
                     isHeroSpan ? 'lg:grid-cols-12' : 'flex flex-col'
                   }`}
                 >
-                  {/* Visual Preview (clickable trigger) */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    aria-label={`Open full details for ${project.title}`}
-                    className={`relative block w-full cursor-pointer overflow-hidden border-white/8 text-left focus-visible:outline-offset-[-3px] ${
-                      isHeroSpan
-                        ? 'aspect-[16/10] border-b lg:col-span-6 lg:aspect-auto lg:min-h-[340px] lg:border-b-0 lg:border-r'
-                        : 'aspect-[16/10] border-b'
-                    }`}
-                  >
-                    <ProjectPreview project={project} compact={!isHeroSpan} />
-                  </button>
+                  {/* Visual Preview or Interactive Screenshot Gallery */}
+                  {hasGallery && project.screenshots ? (
+                    <div className="border-b border-white/8 lg:col-span-7 lg:border-b-0 lg:border-r">
+                      <ProjectGallery
+                        screenshots={project.screenshots}
+                        activeIndex={getActiveShot(project.id)}
+                        onIndexChange={(idx) => setActiveShot(project.id, idx)}
+                        onExpand={() => setSelectedProject(project)}
+                        mode="card"
+                      />
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-label={`Open full details for ${project.title}`}
+                      className={`relative block w-full cursor-pointer overflow-hidden border-white/8 text-left focus-visible:outline-offset-[-3px] ${
+                        isHeroSpan
+                          ? 'aspect-[16/10] border-b lg:col-span-6 lg:aspect-auto lg:min-h-[340px] lg:border-b-0 lg:border-r'
+                          : 'aspect-[16/10] border-b'
+                      }`}
+                    >
+                      <ProjectPreview project={project} compact={!isHeroSpan} />
+                    </button>
+                  )}
 
                   {/* Card Body */}
                   <div
                     className={`flex flex-1 flex-col p-6 sm:p-7 ${
-                      isHeroSpan ? 'lg:col-span-6 lg:p-8' : ''
+                      isHeroSpan
+                        ? hasGallery
+                          ? 'lg:col-span-5 lg:p-7 xl:p-8'
+                          : 'lg:col-span-6 lg:p-8'
+                        : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -133,22 +158,52 @@ export function Projects() {
                     </h3>
                     <p className="mt-1 text-sm font-medium text-[#35E8ED]">{project.subtitle}</p>
 
-                    <p className="mt-3.5 text-sm leading-relaxed text-[#A3A0B5] sm:text-[0.95rem]">
-                      {project.description}
-                    </p>
+                    {project.descriptionParagraphs && project.descriptionParagraphs.length > 0 ? (
+                      <div className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-[#A3A0B5]">
+                        {project.descriptionParagraphs.map((para) => (
+                          <p key={para}>{para}</p>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-3.5 text-sm leading-relaxed text-[#A3A0B5] sm:text-[0.95rem]">
+                        {project.description}
+                      </p>
+                    )}
 
                     {/* Key highlights snapshot */}
-                    <ul className="mt-4 space-y-1.5 text-xs text-[#D4D0E8] sm:text-[13px]">
-                      {project.highlights.slice(0, isHeroSpan ? 5 : 3).map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B5CF6]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-4">
+                      {hasGallery ? (
+                        <p className="mb-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#C4B5FD]">
+                          {project.highlightsLabel}
+                        </p>
+                      ) : null}
+                      <ul className="space-y-1.5 text-xs text-[#D4D0E8] sm:text-[13px]">
+                        {(hasGallery
+                          ? project.highlights
+                          : project.highlights.slice(0, isHeroSpan ? 5 : 3)
+                        ).map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B5CF6]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Optional Role callout */}
+                    {project.role ? (
+                      <div className="mt-4 rounded-xl border border-[#8B5CF6]/25 bg-[#8B5CF6]/[0.08] px-3.5 py-2.5">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A78BFA]">
+                          My Role
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#E4E2F0] sm:text-[13px]">
+                          {project.role}
+                        </p>
+                      </div>
+                    ) : null}
 
                     {/* Tech tags */}
-                    <div className="mt-5 flex flex-wrap gap-1.5">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
@@ -160,7 +215,7 @@ export function Projects() {
                     </div>
 
                     {/* Actions */}
-                    <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
+                    <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
@@ -202,6 +257,10 @@ export function Projects() {
 
       <ProjectModal
         project={selectedProject}
+        activeScreenshotIndex={selectedProject ? getActiveShot(selectedProject.id) : 0}
+        onScreenshotChange={(idx) => {
+          if (selectedProject) setActiveShot(selectedProject.id, idx);
+        }}
         onClose={() => setSelectedProject(null)}
       />
     </section>

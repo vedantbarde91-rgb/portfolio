@@ -15,6 +15,14 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  title: string;
+  shortLabel: string;
+  caption: string;
+  alt: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -25,7 +33,9 @@ export interface ProjectItem {
   status: string;
   statusTone: 'green' | 'violet' | 'cyan';
   description: string;
-  problemSolved: string;
+  descriptionParagraphs?: string[];
+  problemSolved?: string;
+  role?: string;
   highlightsLabel: string;
   highlights: string[];
   proposedFeatures?: string[];
@@ -36,6 +46,8 @@ export interface ProjectItem {
     backend?: string;
   };
   metaTag?: string;
+  /** Multiple real project screenshots rendered as an interactive gallery. */
+  screenshots?: ProjectScreenshot[];
   /** Drop real project screenshots into /public/projects/ and set the path here. When null, bespoke coded UI preview illustrations render automatically. */
   screenshotUrl: string | null;
   /** Set exact verified URLs only. Leave null to avoid fabricated links. */
@@ -244,34 +256,65 @@ export const portfolioConfig = {
 
   projects: [
     {
-      id: 'amc-e-library',
-      slug: 'amc-e-library-portal',
-      title: 'AMC E-Library Portal',
+      id: 'e-library-portal',
+      slug: 'e-library-portal',
+      title: 'E-Library Portal',
       subtitle: 'Digital Library Management System',
-      shortLabel: 'Academic / Community Project',
+      shortLabel: 'Full-Stack Project',
       category: 'Full-Stack',
-      status: 'Academic Project',
+      status: 'Featured Project',
       statusTone: 'green',
       description:
-        'A web-based digital library platform designed to make educational books and learning resources accessible through a centralized online system.',
-      problemSolved:
-        'Students and community readers often rely on scattered files and manual sharing to access educational materials. This platform centralizes books and learning resources into an organized web portal with role-based management.',
-      highlightsLabel: 'Key Functionality',
-      highlights: [
-        'Admin and user authentication',
-        'Admin book and document management',
-        'Book categorization',
-        'View and download learning resources',
-        'Download history',
-        'User-friendly browsing experience',
-        'Admin management dashboard',
+        'Designed and developed a web-based E-Library Portal to provide users with easy access to digital educational resources.',
+      descriptionParagraphs: [
+        'Designed and developed a web-based E-Library Portal to provide users with easy access to digital educational resources.',
+        'The platform provides a centralized system for managing, organizing, viewing and downloading digital books and documents.',
       ],
-      technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Drizzle ORM'],
-      deployment: {
-        frontend: 'Netlify',
-        backend: 'Render',
-      },
-      metaTag: 'CEP Team Project • Digital Library Group Leader',
+      role: "Digital Library Module Lead – responsible for leading the module's development and implementation.",
+      highlightsLabel: 'Key Features',
+      highlights: [
+        'Secure Admin and User Login.',
+        'Admin Dashboard for uploading and managing books and documents.',
+        'Categorized digital book collections.',
+        'User access to view and download resources.',
+        'Download History Tracking.',
+        'Organized educational resources for students and competitive exam preparation.',
+      ],
+      technologies: ['React.js', 'Node.js', 'PostgreSQL'],
+      metaTag: 'Digital Library Module Lead',
+      screenshots: [
+        {
+          src: `${import.meta.env.BASE_URL}projects/e-library/homepage.png`,
+          title: 'E-Library Homepage',
+          shortLabel: 'Homepage',
+          caption:
+            'Main homepage providing access to digital books, educational resources and library categories.',
+          alt: 'E-Library Portal homepage showing the search bar, category cards for Literature & History, Competitive Exams, and Academic & Textbooks, and latest updates.',
+        },
+        {
+          src: `${import.meta.env.BASE_URL}projects/e-library/admin-dashboard.jpeg`,
+          title: 'Admin Dashboard',
+          shortLabel: 'Admin Dashboard',
+          caption:
+            'Admin interface for uploading, managing and organizing books and documents.',
+          alt: 'E-Library Portal admin dashboard showing system overview, top categories, management sidebar, category distribution chart, and live system logs.',
+        },
+        {
+          src: `${import.meta.env.BASE_URL}projects/e-library/login-register.png`,
+          title: 'User Login & Registration Interface',
+          shortLabel: 'Login & Register',
+          caption: 'Secure login and registration interface for users.',
+          alt: 'E-Library Portal member login and registration interface with email and password sign-in form and create account link.',
+        },
+        {
+          src: `${import.meta.env.BASE_URL}projects/e-library/book-collection.png`,
+          title: 'Book Collection & Categories',
+          shortLabel: 'Book Collection',
+          caption:
+            'Organized collection of digital books with multiple categories.',
+          alt: 'E-Library Portal book collection view showing category filters, language filters, and digital books with read and download options.',
+        },
+      ],
       screenshotUrl: null,
       liveUrl: null,
       repoUrl: null,
